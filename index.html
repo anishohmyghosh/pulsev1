@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse, Vol. 1</title>
+<meta name="description" content="A story, an art book and fourteen songs by ANSI GROW.">
+<meta property="og:title" content="Pulse, Vol. 1">
+<meta property="og:description" content="A story, an art book and fourteen songs by ANSI GROW.">
+<meta property="og:image" content="https://anishohmyghosh.github.io/pulsev1/img/poster.webp">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="img/1.webp">
+<style>
+@font-face{font-family:Michroma;src:url(Michroma-Regular.ttf);font-display:swap}
+:root{--paper:#f5e8cc;--black:#0c0806;--indigo:#17243a;--rust:#b4501f;--ink:#1f2338;--soft:#5b4a3c;--light:#f0e2c1;--dim:#b79a78;--gold:#d3a653;--bar:92px;--side:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-bottom:var(--bar)}
+body{background:var(--paper);color:var(--ink);font:18px/1.5 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;padding-bottom:var(--bar)}
+h1,h2,h3,nav,.t{font-family:Michroma,sans-serif;font-weight:400}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit}img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#top :focus-visible{outline-color:var(--rust)}
+section{padding:clamp(56px,9vw,120px) var(--side)}
+h2{font-size:clamp(24px,3.4vw,44px);line-height:1.2;text-transform:uppercase;margin-bottom:clamp(24px,3.5vw,44px)}
+
+#top{min-height:calc(100svh - var(--bar));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:end;padding-block:clamp(36px,6vw,72px)}
+h1{color:var(--rust);font-size:clamp(50px,7.2vw,116px);line-height:1;text-transform:uppercase;margin-left:-.05em}
+h1 small{display:block;font-size:.27em;text-transform:none;margin:.7em 0 0 .2em}
+#top p{max-width:25em;margin-top:22px}
+#top nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;font-size:13px}
+#top nav a{text-underline-offset:6px;text-decoration-thickness:1px;padding:6px 0}
+.shelf{display:grid;grid-template-columns:auto auto;justify-content:end;gap:clamp(18px,3vw,48px);align-items:end}
+.book{justify-self:end;width:min(100%,calc((100svh - var(--bar) - 190px)*17/22))}
+.book img{width:100%;height:auto;box-shadow:0 1px 2px #1f233855,0 18px 28px -14px #1f233899;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.book:hover img{transform:translateY(-10px)}
+.book b{display:block;margin-top:20px;font-size:20px}
+.book span{color:var(--soft);font-size:16px}
+
+#film{background:var(--black);color:var(--gold);padding-block:clamp(36px,5vw,64px)}
+#film video{width:min(100%,calc((100svh - var(--bar) - 200px)*16/9));aspect-ratio:16/9;background:#000;margin-inline:auto}
+#film h2{width:min(100%,calc((100svh - var(--bar) - 200px)*16/9));margin-inline:auto;margin-bottom:22px}
+
+#songs{background:var(--indigo);color:var(--light)}
+#songs h2{color:var(--gold)}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(24px,3vw,44px) clamp(12px,1.5vw,24px)}
+li button{width:100%}
+li img{width:100%;height:auto;aspect-ratio:.744;object-fit:cover;outline:2px solid transparent;outline-offset:5px;transition:outline-color .2s}
+li button:hover img{outline-color:#d3a65377}
+li .on img{outline-color:var(--gold)}
+li span{display:block;margin-top:14px;font-size:16px;line-height:1.3}
+li .on span{color:var(--gold)}
+footer{background:var(--indigo);color:var(--dim);padding:0 var(--side) 40px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 28px}
+
+#bar{position:fixed;inset:auto 0 0;height:var(--bar);z-index:3;background:var(--black);color:var(--light);display:grid;grid-template-columns:128px auto minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:center;padding:0 var(--side) 0 10px}
+#screen{width:128px;height:72px;background:#000 center/cover;overflow:hidden}
+#screen iframe{width:384px;height:216px;border:0;display:block;transform:scale(.33334);transform-origin:0 0}
+.ctl{display:flex;align-items:center;gap:4px}
+.ctl button,#reader header button{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.ctl svg,#reader svg{width:22px;height:22px;fill:currentColor}
+#play{background:var(--gold);color:var(--black);border-radius:50%}
+.now{min-width:0;display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center}
+#name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#time{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:24px;accent-color:var(--gold);margin:0}
+
+#reader{position:fixed;inset:0 0 var(--bar);z-index:2;background:#1b1411;color:var(--light);display:grid;grid-template-rows:56px minmax(0,1fr)}
+#reader[hidden]{display:none}
+#reader header{display:flex;align-items:center;gap:clamp(4px,1.4vw,18px);padding:0 8px 0 clamp(12px,2vw,28px)}
+#reader h2{font-size:13px;margin:0 auto 0 0;text-transform:none;white-space:nowrap}
+#reader select{font:inherit;font-size:16px;color:inherit;background:#33261f;border:0;padding:7px 8px;max-width:36vw}
+#count{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+#pages{overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
+#leaf{margin:auto;display:flex;flex:none}
+#leaf img{height:calc(100dvh - var(--bar) - 72px);width:auto;max-width:none;background:var(--paper)}
+#leaf.two img{height:min(calc(100dvh - var(--bar) - 72px),calc((100vw - 130px)/2*22/17))}
+#leaf.one img{height:min(calc(100dvh - var(--bar) - 72px),calc(100vw*22/17))}
+#leaf.big img{height:auto;width:max(66vw,640px)}
+.turn{position:absolute;top:50%;width:52px;height:88px;margin-top:-44px;display:grid;place-items:center;z-index:1}
+#prev{left:4px}#next{right:4px}
+.turn:disabled{opacity:.2;cursor:default}
+body.reading{overflow:hidden}
+
+@media(max-width:900px){
+ #top{grid-template-columns:1fr;align-content:center}.shelf{justify-content:start}
+ ol{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:600px){
+ body{font-size:17px}
+ ol{grid-template-columns:repeat(2,1fr)}
+ #bar{grid-template-columns:96px auto minmax(0,1fr);gap:8px;padding-right:12px}
+ #screen{width:96px;height:54px}#screen iframe{transform:scale(.25)}
+ .ctl #back{display:none}.ctl{gap:0}.ctl button{width:40px}#play{width:44px}
+ #time{display:none}#name{font-size:15px}
+ #reader h2{display:none}#reader select{margin-right:auto;max-width:42vw}
+ .turn{top:auto;bottom:0;margin:0;height:56px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="top">
+  <div>
+    <h1>Pulse <small>Vol. 1</small></h1>
+    <p>A story, an art book and fourteen songs by ANSI GROW. Put a song on and read.</p>
+    <nav aria-label="On this page"><a href="#film">Film</a><a href="#songs">Songs</a></nav>
+  </div>
+  <div class="shelf">
+    <button class="book" data-book="story"><img src="books/story/1.webp" alt="" width="1150" height="1488"><b>The story</b><span>32 pages</span></button>
+    <button class="book" data-book="art"><img src="books/art/1.webp" alt="" width="1150" height="1488"><b>The art book</b><span>138 pages</span></button>
+  </div>
+</section>
+<section id="film">
+  <h2>The scroll</h2>
+  <video src="film.mp4" poster="img/poster.webp" controls playsinline preload="none" aria-label="Pulse, Vol. 1 scroll film, 87 seconds"></video>
+</section>
+<section id="songs"><h2>The songs</h2><ol></ol></section>
+<footer><span>© 2026 ANSI GROW</span><a href="https://www.youtube.com/playlist?list=PLJ5VHVGDQp5Y">Album on YouTube</a></footer>
+</main>
+
+<div id="reader" role="dialog" aria-labelledby="rt" hidden>
+  <header>
+    <h2 id="rt" tabindex="-1"></h2>
+    <select id="jump" aria-label="Go to"></select>
+    <span id="count" aria-live="polite"></span>
+    <button id="zoom" aria-label="Larger pages" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l5 5 1.4-1.4-5-5A7 7 0 0 0 10 3Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10ZM9 7v2H7v2h2v2h2v-2h2V9h-2V7Z"/></svg></button>
+    <button id="close" aria-label="Close book"><svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4Z"/></svg></button>
+  </header>
+  <div id="pages"><div id="leaf"></div></div>
+  <button class="turn" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m15 4 1.5 1.5L10 12l6.5 6.5L15 20l-8-8Z"/></svg></button>
+  <button class="turn" id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 4 7.5 5.5 14 12l-6.5 6.5L9 20l8-8Z"/></svg></button>
+</div>
+
+<aside id="bar" aria-label="Music player">
+  <div id="screen"><div id="yt"></div></div>
+  <div class="ctl">
+    <button id="back" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12Z"/></svg></button>
+    <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg></button>
+    <button id="skip" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7Z"/></svg></button>
+  </div>
+  <div class="now"><span id="name" aria-live="polite"></span><span id="time">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"></div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s)
+const SONGS=[['Yo, This is Pulse','mehdvEDTR0k'],['Wave','bAyeF1Z4G7s'],['Blur','gxstxkBIDcw'],['Ancient','2_NZ-baCsUo'],['Light Codes Down','-Cqx58x5cJQ'],['Push In Motion','Ej2IfhofOcg'],['Sanctuary Circle','ajdC8L3bokY'],['Loop My Blessings','eq8dPnvLHhw'],['Intersection','HFaj9h6FJ-U'],['Dance it Away','tPkbogoZ2jw'],['Third Eye Open','x_-GJaAfi3Y'],['Spiritual Speedrun','Ckm1NxLgjxc'],['Halo Crew','AcWuLtj7Ijw'],['Later, This was Pulse','KU4w3kMhl6w']]
+const BOOKS={story:{name:'The story',n:32,go:[['Cover',1],...SONGS.map((s,i)=>[s[0],4+2*i])]},
+  art:{name:'The art book',n:138,go:[['Cover',1],['The scenes',6],['The people',18],['The spirits',30],['Rasa',48],['The album',62],['Patachitra',96],['Drafts and detours',110],['Notes',128]]}}
+
+/* ---- player: the official YouTube player, driven by our own buttons ---- */
+let yt,ready=false,cur=0,want=false,drag=false
+const film=$('video'),clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+$('ol').innerHTML=SONGS.map((s,i)=>`<li><button data-song="${i}"><img src="img/${i+1}.webp" alt="" loading="lazy"><span>${s[0]}</span></button></li>`).join('')
+function paint(on){
+  $('#name').textContent=SONGS[cur][0]
+  $('#play').setAttribute('aria-label',on?'Pause':'Play')
+  $('#play path').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7Z')
+  document.querySelectorAll('[data-song]').forEach((b,i)=>{b.classList.toggle('on',i===cur);i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
+}
+function song(i){
+  cur=(i+SONGS.length)%SONGS.length;want=true;film.pause();paint(true);$('#seek').value=0
+  if(ready)yt.loadVideoById(SONGS[cur][1])
+}
+function toggle(){
+  if(!ready)return song(cur)
+  if(yt.getPlayerState()===1)yt.pauseVideo();else{film.pause();yt.playVideo()}
+}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:SONGS[cur][1],playerVars:{controls:0,playsinline:1,rel:0,disablekb:1},events:{
+  onReady(){ready=true;yt.getIframe().title='YouTube video';if(want)yt.loadVideoById(SONGS[cur][1])},
+  onStateChange(e){if(e.data===0)cur<SONGS.length-1?song(cur+1):paint(false);else if(e.data===1||e.data===2)paint(e.data===1)},
+  onError(){$('#name').textContent=SONGS[cur][0]+' won’t play here. Try the YouTube link.';}}})}
+const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api'
+api.onerror=()=>{$('#name').textContent='YouTube didn’t load, so the songs can’t play.'};document.head.append(api)
+setInterval(()=>{if(!ready||drag)return;const d=yt.getDuration()||0,t=yt.getCurrentTime()||0;$('#seek').value=d?t/d*1000:0;$('#time').textContent=clock(t)+(d?' / '+clock(d):'')},500)
+$('#seek').oninput=()=>drag=true
+$('#seek').onchange=e=>{drag=false;if(ready)yt.seekTo(e.target.value/1000*yt.getDuration(),true)}
+$('#play').onclick=toggle;$('#back').onclick=()=>song(cur-1);$('#skip').onclick=()=>song(cur+1)
+$('ol').onclick=e=>{const b=e.target.closest('[data-song]');if(b)+b.dataset.song===cur&&ready&&yt.getPlayerState()>0?toggle():song(+b.dataset.song)}
+film.onplay=()=>{if(ready)yt.pauseVideo()}
+
+/* ---- reader: the address is #story/12, so back and shared links work ---- */
+let book=null,page=1,opener=null;const words={},tall=matchMedia('(max-aspect-ratio:1/1)')
+const first=p=>tall.matches||p===1?p:p-p%2
+const shown=()=>{const a=first(page);return tall.matches||a===1||a===BOOKS[book].n?[a]:[a,a+1]}
+const src=p=>`books/${book}/${p}.webp`
+function draw(){
+  const B=BOOKS[book],s=shown(),l=$('#leaf')
+  l.replaceChildren(...s.map(p=>Object.assign(new Image(),{src:src(p),width:1150,height:1488,alt:words[book]?.[p-1]||`Page ${p}`})))
+  l.classList.toggle('two',!tall.matches);l.classList.toggle('one',tall.matches)
+  $('#count').textContent=s.join('–')+' / '+B.n
+  $('#prev').disabled=s[0]===1;$('#next').disabled=s.at(-1)===B.n
+  $('#jump').value=B.go.findLast(g=>g[1]<=s.at(-1))[1]
+  $('#pages').scrollTo(0,0)
+  for(let p=s.at(-1)+1;p<=Math.min(B.n,s.at(-1)+2);p++)new Image().src=src(p)
+}
+function turn(d){const s=shown(),p=d>0?s.at(-1)+1:first(s[0]-1);if(p>=1&&p<=BOOKS[book].n)go(p)}
+function go(p){page=p;history.replaceState(null,'',`#${book}/${p}`);draw()}
+function route(){
+  const m=location.hash.match(/^#(story|art)\/(\d+)$/),was=book
+  book=m?m[1]:null;$('#reader').hidden=!m;$('main').inert=!!m;document.body.classList.toggle('reading',!!m)
+  if(!m){if(was)opener?.focus({preventScroll:true});return}
+  const B=BOOKS[book];page=Math.min(B.n,Math.max(1,+m[2]))
+  if(was!==book){
+    film.pause();$('#rt').textContent=B.name;$('#jump').innerHTML=B.go.map(g=>`<option value="${g[1]}">${g[0]}</option>`).join('');$('#rt').focus()
+    const k=book;words[k]??=null;if(!words[k])fetch(`books/${k}/text.json`).then(r=>r.json()).then(t=>{words[k]=t;if(book===k)document.querySelectorAll('#leaf img').forEach((i,n)=>i.alt=t[shown()[n]-1]||i.alt)}).catch(()=>{})
+  }
+  draw()
+}
+const open_=b=>{history.pushState(null,'',`#${b}/1`);route()},shut=()=>{history.pushState(null,'',location.pathname+location.search);route()}
+document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{opener=b;open_(b.dataset.book)})
+$('#close').onclick=shut;$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);$('#jump').onchange=e=>go(+e.target.value)
+$('#zoom').onclick=e=>{const on=$('#leaf').classList.toggle('big');e.currentTarget.setAttribute('aria-pressed',on);$('#pages').scrollTo(0,0)}
+addEventListener('popstate',route);tall.addEventListener('change',()=>book&&draw())
+addEventListener('keydown',e=>{if(!book||e.target.matches('input,select')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);if(e.key==='Escape')shut()})
+let x0=null
+$('#pages').addEventListener('touchstart',e=>x0=e.touches.length===1&&!$('#leaf').classList.contains('big')&&(visualViewport?.scale||1)<1.05?e.touches[0].clientX:null,{passive:true})
+$('#pages').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)turn(d<0?1:-1)})
+paint(false);route()
+</script>
+</body>
+</html>
