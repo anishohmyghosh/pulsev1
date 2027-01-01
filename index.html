@@ -24,6 +24,8 @@ a{color:inherit}img,video{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 #rt:focus{outline:0}
 #top :focus-visible{outline-color:var(--rust)}
+@media(hover:none) and (prefers-reduced-motion:no-preference){html{scroll-snap-type:y proximity}}
+section{scroll-snap-align:start}footer{scroll-snap-align:end}
 section{padding:clamp(56px,9vw,120px) var(--side)}
 h2{font-size:clamp(24px,3.4vw,44px);line-height:1.2;text-transform:uppercase;margin-bottom:clamp(24px,3.5vw,44px)}
 
@@ -149,7 +151,7 @@ body.reading{overflow:hidden}
   <div><p class="t">Pulse, Vol. 1</p><p>ANSI GROW</p><p>Released <time datetime="2026-12-25">December 25, 2026</time></p></div>
   <ul><li><a href="#story/1">The story</a></li><li><a href="#art/1">The art book</a></li><li><a href="#film">The trailer</a></li><li><a href="#songs">The songs</a></li></ul>
   <ul><li><a href="https://www.youtube.com/playlist?list=PLJ5VHVGDQp5Y">Album on YouTube</a></li><li><a href="https://www.youtube.com/@ansigrow">ANSI GROW on YouTube</a></li></ul>
-  <p class="small">© 2026 ANSI GROW. All rights reserved. Story, songs, characters and art direction by Anish Ghosh. Music and lyrics assisted by Suno. Pictures made with ChatGPT and Google Flow. Layout built with Claude.</p>
+  <p class="small">© 2026 ANSI GROW</p>
 </footer>
 </main>
 
@@ -216,6 +218,20 @@ $('#thumb').onclick=()=>video(!$('#screen').classList.contains('open'));$('#drop
 $('#play').onclick=toggle;$('#back').onclick=()=>song(cur-1);$('#skip').onclick=()=>song(cur+1)
 $('ol').onclick=e=>{const b=e.target.closest('[data-song]');if(b)+b.dataset.song===cur&&ready&&yt.getPlayerState()>0?toggle():song(+b.dataset.song)}
 film.onplay=()=>{if(ready)yt.pauseVideo()}
+
+/* ---- gentle settle. Phones use CSS scroll snap. With a wheel or trackpad: once it stops, ease to the next section if its
+   edge is close ahead. Never backwards, and never from the scroll bar or keys, because only wheel events start it ---- */
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  let idle,dir=0,going=0
+  const settle=()=>{
+    if(book||!dir)return
+    const near=[...document.querySelectorAll('section')].map(e=>e.getBoundingClientRect().top).find(t=>t*dir>2&&t*dir<innerHeight*.22)
+    if(near){going=dir;scrollBy({top:near,behavior:'smooth'})}dir=0
+  }
+  const wait=()=>{clearTimeout(idle);idle=setTimeout(settle,160)}
+  addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;dir=Math.sign(e.deltaY);if(going===-dir)scrollTo({top:scrollY,behavior:'instant'});going=0;wait()},{passive:true})
+  addEventListener('scroll',()=>{if(dir)wait()},{passive:true})
+}
 
 /* ---- reader: the address is #story/12, so back and shared links work ---- */
 let book=null,page=1,opener=null;const words={},tall=matchMedia('(max-aspect-ratio:1/1),(max-height:500px)')
